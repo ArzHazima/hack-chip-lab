@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 - 2026-11-29
+
+First stable release. Hack Chip Lab supports the Nand2Tetris hardware projects 1, 2, 3 and 5: load an exercise folder
+(`.hdl` / `.tst` / `.cmp`, plus `.hack` programs), build the chip from built-in blocks on a canvas, and run the chip's own
+test script against its `.cmp`. Built-in chips were checked against the official CPU, CPU-external, ComputerAdd, ComputerMax
+and ComputerRect scripts (every row passes) and the official Memory script (every row up to its first keyboard wait; see
+the limitations). It also has bit ranges on pins, bundled example chips with solutions, and a live demo:
+https://arzhazima.github.io/hack-chip-lab/
+
+### Known limitations (v1.0)
+- Your own built chips cannot be used as blocks inside other chips (the Computer can be built from the built-in CPU and
+  Memory blocks; your own CPU and Memory can be tested separately).
+- No screen or keyboard view yet: Screen and Keyboard are memory only (the Keyboard block has a key box).
+- The official Memory script needs two different keys, so it cannot complete in one run.
+- A chip built from gates runs about 2,000 clock cycles per second.
+- Dragging nodes on a very large circuit (about 150 nodes) is not smooth (median 43 ms per frame measured).
+- Clicking a row of a very long result (100,000 rows) can block the page for several seconds.
+- A loaded `.hack` program is not kept across a refresh (only its name is).
+- Chromium-based browsers only (other browsers untested).
+
+### Roadmap v1.1
+Reusable chips, screen and keyboard view, running the official Memory script in one run, a faster engine for gate-built
+chips, row replay in a Web Worker, smoother dragging on large circuits, keeping `.hack` programs across a refresh.
+
+Not affiliated with Nand2Tetris or the authors of the course.
 
 ### Pre-v1.0 fixes, part 2: UI and docs
 - **M1:** the results table row height is one constant (`ROW_H`, also written as the CSS variable) and a layout effect
